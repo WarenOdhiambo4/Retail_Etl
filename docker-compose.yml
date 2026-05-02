@@ -1,0 +1,55 @@
+services:
+  # 1. THE STORAGE (PostgreSQL)
+  data_warehouse:
+    image: postgres:15
+    container_name: business_warehouse
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: 0762548428..
+      POSTGRES_DB: client_alpha_db
+    ports:
+      - "5433:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U admin -d client_alpha_db"]
+      interval: 10s
+      retries: 5
+
+  # 2. THE UI (pgAdmin)
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: paroha_ui
+    depends_on:
+      data_warehouse:
+        condition: service_healthy
+    environment:
+      PGADMIN_DEFAULT_EMAIL: kisumuwebiner@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: 0762548428..
+    ports:
+      - "8080:80"
+
+  # 3. THE ORCHESTRATOR (Airflow)
+  airflow:
+    image: apache/airflow:2.7.1
+    container_name: business_orchestrator
+    depends_on:
+      data_warehouse:
+        condition: service_healthy
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=LocalExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://admin:0762548428..@data_warehouse:5432/client_alpha_db
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      # Resource optimization for Kali
+      - AIRFLOW__CORE__PARALLELISM=2
+      - AIRFLOW__CORE__MAX_ACTIVE_TASKS_PER_DAG=1
+      - AIRFLOW__WEBSERVER__WEB_SERVER_MASTER_TIMEOUT=300
+
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./data:/opt/airflow/data
+    ports:
+      - "8081:8080"
+    command: >
+      bash -c "airflow db migrate &&
+      airflow users create --username admin --firstname Guru --lastname Waren --role Admin --email kisumuwebiner@gmail.com --password 0762548428.. &&
+      (airflow webserver & airflow scheduler)"
+

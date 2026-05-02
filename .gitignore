@@ -1,0 +1,5 @@
+__pycache__/
+*.db
+standalone_admin_password.txt
+logs/
+plugins/

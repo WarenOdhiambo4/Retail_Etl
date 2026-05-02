@@ -1,0 +1,6 @@
+transaction_id,product_name,price,cost
+101,Laptop,1200,800
+102,Mouse,25,10
+103,Keyboard,,20
+104,Monitor,300,200
+105,Laptop,1200,800

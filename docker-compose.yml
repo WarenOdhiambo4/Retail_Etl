@@ -5,7 +5,7 @@ services:
     container_name: business_warehouse
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: 0762548428..
+      POSTGRES_PASSWORD: 07625..
       POSTGRES_DB: client_alpha_db
     ports:
       - "5433:5432"
@@ -22,8 +22,8 @@ services:
       data_warehouse:
         condition: service_healthy
     environment:
-      PGADMIN_DEFAULT_EMAIL: kisumuwebiner@gmail.com
-      PGADMIN_DEFAULT_PASSWORD: 0762548428..
+      PGADMIN_DEFAULT_EMAIL:webiner@gmail.com
+      PGADMIN_DEFAULT_PASSWORD: 07600o..
     ports:
       - "8080:80"
 
@@ -36,7 +36,7 @@ services:
         condition: service_healthy
     environment:
       - AIRFLOW__CORE__EXECUTOR=LocalExecutor
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://admin:0762548428..@data_warehouse:5432/client_alpha_db
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=postgresql+psycopg2://admin:07600o..@data_warehouse:5432/client_alpha_db
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       # Resource optimization for Kali
       - AIRFLOW__CORE__PARALLELISM=2
